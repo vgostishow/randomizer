@@ -1,6 +1,6 @@
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Bebas+Neue&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   .rnd-root {
@@ -19,223 +19,188 @@
     pointer-events: none;
   }
 
-  .torn-top { width: 100%; height: 22px; flex-shrink: 0; }
+  .torn-top { width: 100%; height: 22px; }
   .torn-top svg, .torn-bottom svg { display: block; width: 100%; height: 100%; }
 
-  /* Logo band */
   .rbl-band {
     background: #e01a1a;
     text-align: center;
-    padding: 5px 16px 4px;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(11px, 3vw, 14px);
-    letter-spacing: clamp(2px, 1.5vw, 5px);
-    color: rgba(0,0,0,0.55);
+    padding: 7px 16px 6px;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: clamp(13px, 4vw, 16px);
+    letter-spacing: clamp(2px, 1.5vw, 6px);
+    color: rgba(0,0,0,0.45);
     text-transform: uppercase;
-    position: relative;
   }
-  .rbl-band::before, .rbl-band::after {
-    content: '✦';
-    margin: 0 8px;
-    font-size: 9px;
-    vertical-align: middle;
-    opacity: 0.6;
-  }
+  .rbl-band::before, .rbl-band::after { content: '\2736'; margin: 0 10px; font-size: 9px; vertical-align: middle; opacity: 0.5; }
 
-  .rnd-header {
-    padding: 10px 20px 8px;
-    position: relative;
-  }
+  .rnd-header { padding: 14px 20px 8px; }
   .rnd-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(30px, 9vw, 42px);
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: clamp(44px, 14vw, 72px);
     color: #fff;
-    letter-spacing: clamp(2px, 1.5vw, 5px);
+    letter-spacing: clamp(3px, 2vw, 8px);
     line-height: 1;
+    text-transform: uppercase;
   }
   .rnd-title span { color: #e01a1a; }
-  .rnd-subtitle {
-    font-size: clamp(9px, 2.5vw, 11px);
-    color: #555;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-top: 2px;
-  }
 
   .accent-bar {
-    height: 3px;
-    background: #e01a1a;
-    margin: 0 20px 14px;
-    position: relative;
+    height: 3px; background: #e01a1a;
+    margin: 6px 20px 16px; position: relative;
   }
   .accent-bar::after {
-    content: '';
-    position: absolute; right: -8px; top: -4px;
+    content: ''; position: absolute; right: -8px; top: -4px;
     width: 0; height: 0;
     border-left: 11px solid #e01a1a;
     border-top: 5px solid transparent;
     border-bottom: 5px solid transparent;
   }
 
-  /* Input */
   .rnd-input-section {
     padding: 0 20px;
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    margin-bottom: 12px;
-    flex-wrap: wrap;
+    display: flex; gap: 10px; align-items: flex-start;
+    margin-bottom: 14px; flex-wrap: wrap;
   }
   .rnd-textarea {
-    flex: 1;
-    min-width: 160px;
+    flex: 1; min-width: 160px;
     background: #111;
     border: 1px solid #2a2a2a;
     border-left: 3px solid #e01a1a;
     color: #ccc;
     font-family: 'Oswald', sans-serif;
-    font-size: clamp(13px, 3.5vw, 15px);
+    font-size: clamp(15px, 4vw, 18px);
     padding: 10px 12px;
-    resize: vertical;
-    min-height: 90px;
-    outline: none;
-    letter-spacing: 1px;
+    resize: vertical; min-height: 100px;
+    outline: none; letter-spacing: 1px;
   }
-  .rnd-textarea:focus { border-color: #e01a1a; }
+  .rnd-textarea:focus { border-left-color: #ff3333; }
   .rnd-textarea::placeholder { color: #444; }
 
-  .rnd-btn-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    min-width: 110px;
-  }
+  .rnd-btn-group { display: flex; flex-direction: column; gap: 8px; min-width: 120px; }
 
   .rnd-btn {
-    background: #e01a1a;
-    color: #fff;
-    border: none;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(15px, 4vw, 18px);
-    letter-spacing: 2px;
-    padding: 11px 16px;
+    background: #e01a1a; color: #fff; border: none;
+    font-family: 'Oswald', sans-serif; font-weight: 700;
+    font-size: clamp(17px, 5vw, 21px);
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 13px 16px;
     cursor: pointer;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
     transition: background 0.15s, transform 0.08s;
-    white-space: nowrap;
-    display: block;
-    width: 100%;
-    text-align: center;
+    width: 100%; text-align: center; display: block;
   }
   .rnd-btn:hover { background: #ff2828; }
   .rnd-btn:active { background: #b51414; transform: scale(0.97); }
-
   .rnd-btn.secondary {
-    background: #222;
-    border: 1.5px solid #555;
-    color: #ccc;
-    font-size: clamp(13px, 3.5vw, 15px);
+    background: #222; border: 2px solid #666; color: #ddd;
+    font-size: clamp(14px, 3.5vw, 17px);
   }
-  .rnd-btn.secondary:hover { background: #2e2e2e; border-color: #888; color: #fff; }
+  .rnd-btn.secondary:hover { background: #2e2e2e; border-color: #aaa; color: #fff; }
   .rnd-btn.secondary:active { background: #1a1a1a; }
 
-  /* Tags */
-  .rnd-names-wrap { padding: 0 20px; margin-bottom: 14px; }
+  .rnd-names-wrap { padding: 0 20px; margin-bottom: 16px; }
   .rnd-names-label {
-    font-size: 10px; letter-spacing: 3px; color: #555;
-    text-transform: uppercase; margin-bottom: 6px;
+    font-family: 'Oswald', sans-serif; font-weight: 400;
+    font-size: clamp(11px, 2.5vw, 13px);
+    letter-spacing: 3px; color: #555;
+    text-transform: uppercase; margin-bottom: 8px;
   }
-  .rnd-names-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rnd-names-list { display: flex; flex-wrap: wrap; gap: 7px; }
   .rnd-name-tag {
-    background: #151515;
-    border: 1px solid #2a2a2a;
-    color: #888;
-    font-size: clamp(12px, 3vw, 13px);
-    letter-spacing: 1px;
-    padding: 4px 10px;
+    background: #151515; border: 1px solid #2a2a2a; color: #888;
+    font-family: 'Oswald', sans-serif; font-weight: 400;
+    font-size: clamp(13px, 3.5vw, 16px);
+    letter-spacing: 1px; padding: 5px 12px;
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%);
-    transition: all 0.15s;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
   }
   .rnd-name-tag.highlight { background: #1a0000; border-color: #e01a1a; color: #ff5555; }
-  .rnd-name-tag.winner-tag { background: #e01a1a; border-color: #ff3333; color: #fff; font-weight: 700; }
+  .rnd-name-tag.past-winner {
+    background: #2a0000; border-color: #cc1515; color: #ff4444; font-weight: 700;
+  }
+  .rnd-name-tag.winner-tag {
+    background: #e01a1a; border-color: #ff3333; color: #fff; font-weight: 700;
+  }
 
-  /* Slot */
-  .rnd-arena { padding: 0 20px 6px; }
+  .rnd-arena { padding: 0 20px 8px; }
   .slot-machine {
-    background: #0d0d0d;
-    border: 1px solid #1e1e1e;
-    border-left: 4px solid #e01a1a;
-    height: 68px;
-    overflow: hidden;
-    position: relative;
-    margin-bottom: 12px;
+    background: #0d0d0d; border: 1px solid #1e1e1e; border-left: 4px solid #e01a1a;
+    height: 90px; overflow: hidden; position: relative; margin-bottom: 14px;
   }
   .slot-machine::before, .slot-machine::after {
-    content: ''; position: absolute; left: 0; right: 0; height: 20px; z-index: 2; pointer-events: none;
+    content: ''; position: absolute; left: 0; right: 0; height: 26px; z-index: 2; pointer-events: none;
   }
   .slot-machine::before { top: 0; background: linear-gradient(to bottom, #0d0d0d, transparent); }
   .slot-machine::after { bottom: 0; background: linear-gradient(to top, #0d0d0d, transparent); }
   .slot-center-line { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #e01a1a; opacity: 0.5; z-index: 3; }
   .slot-item {
-    height: 68px;
+    height: 90px;
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(24px, 7vw, 34px);
-    letter-spacing: clamp(2px, 1.5vw, 5px);
-    color: #fff;
-    text-align: center;
-    padding: 0 12px;
+    font-family: 'Oswald', sans-serif; font-weight: 700;
+    font-size: clamp(30px, 9vw, 48px);
+    letter-spacing: clamp(2px, 1.5vw, 6px);
+    color: #fff; text-align: center; padding: 0 14px;
+    text-transform: uppercase;
   }
 
-  /* Spin button */
-  .spin-btn-wrap { text-align: center; padding-bottom: 8px; }
+  .spin-btn-wrap { text-align: center; padding-bottom: 10px; }
   .spin-main-btn {
-    background: #e01a1a;
-    color: #fff;
-    border: none;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(18px, 5.5vw, 24px);
-    letter-spacing: clamp(2px, 1.5vw, 5px);
-    padding: clamp(11px, 3vw, 14px) clamp(28px, 8vw, 56px);
+    background: #e01a1a; color: #fff; border: none;
+    font-family: 'Oswald', sans-serif; font-weight: 700;
+    font-size: clamp(20px, 6vw, 28px);
+    letter-spacing: clamp(3px, 2vw, 6px);
+    text-transform: uppercase;
+    padding: clamp(13px, 3.5vw, 16px) clamp(32px, 9vw, 64px);
     cursor: pointer;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%);
     transition: background 0.15s, transform 0.08s;
   }
   .spin-main-btn:hover { background: #ff2828; }
   .spin-main-btn:active { transform: scale(0.97); background: #b51414; }
-  .spin-main-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .spin-main-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
 
-  /* Winner */
-  .winner-display { display: none; text-align: center; padding: 14px 0 6px; }
-  .winner-label { font-size: 10px; letter-spacing: 4px; color: #555; text-transform: uppercase; margin-bottom: 4px; }
+  .winner-display { display: none; text-align: center; padding: 16px 0 8px; }
+  .winner-label {
+    font-family: 'Oswald', sans-serif; font-weight: 400;
+    font-size: clamp(10px, 2.5vw, 13px);
+    letter-spacing: 4px; color: #555; text-transform: uppercase; margin-bottom: 4px;
+  }
   .winner-name {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(32px, 10vw, 52px);
+    font-family: 'Oswald', sans-serif; font-weight: 700;
+    font-size: clamp(38px, 12vw, 64px);
     color: #e01a1a;
     letter-spacing: clamp(3px, 2vw, 8px);
-    line-height: 1;
+    line-height: 1; text-transform: uppercase;
     animation: pulseRed 1.5s ease-in-out infinite;
   }
-  @keyframes pulseRed { 0%,100%{opacity:1} 50%{opacity:0.7} }
-  .winner-decoration { display: flex; align-items: center; gap: 12px; justify-content: center; margin-top: 6px; }
-  .winner-decoration .line { flex: 1; max-width: 70px; height: 1px; background: #e01a1a; opacity: 0.4; }
-  .winner-decoration .star { color: #e01a1a; font-size: 14px; }
+  @keyframes pulseRed { 0%,100%{opacity:1} 50%{opacity:0.65} }
+  .winner-decoration { display: flex; align-items: center; gap: 12px; justify-content: center; margin-top: 8px; }
+  .winner-decoration .line { flex: 1; max-width: 80px; height: 1px; background: #e01a1a; opacity: 0.4; }
+  .winner-decoration .star { color: #e01a1a; font-size: 16px; }
 
   .rnd-counter {
-    text-align: center; font-size: 10px; letter-spacing: 3px;
-    color: #333; text-transform: uppercase; padding: 0 20px 10px;
+    text-align: center;
+    font-family: 'Oswald', sans-serif; font-weight: 400;
+    font-size: clamp(11px, 2.5vw, 13px);
+    letter-spacing: 3px; color: #333; text-transform: uppercase; padding: 0 20px 12px;
   }
   .rnd-counter span { color: #e01a1a; }
 
-  .empty-msg { text-align: center; color: #333; font-size: clamp(11px, 3vw, 13px); letter-spacing: 2px; padding: 18px 0; text-transform: uppercase; }
+  .empty-msg {
+    font-family: 'Oswald', sans-serif;
+    text-align: center; color: #333;
+    font-size: clamp(12px, 3.5vw, 15px);
+    letter-spacing: 2px; padding: 20px 0; text-transform: uppercase;
+  }
 
-  .torn-bottom { width: 100%; height: 18px; flex-shrink: 0; }
-
+  .torn-bottom { width: 100%; height: 18px; }
   .scratch { position: absolute; pointer-events: none; opacity: 0.04; }
 </style>
 
-<div class="rnd-root" id="root">
-
+<div class="rnd-root">
   <svg class="scratch" style="top:50px;right:10px;width:100px;height:100px" viewBox="0 0 100 100">
     <line x1="0" y1="15" x2="100" y2="0" stroke="white" stroke-width="1.5"/>
     <line x1="5" y1="50" x2="95" y2="25" stroke="white" stroke-width="1"/>
@@ -253,13 +218,12 @@
 
   <div class="rnd-header">
     <div class="rnd-title">РАНДОМ<span>АЙЗЕР</span></div>
-    <div class="rnd-subtitle">winner selector · уличный рандом</div>
   </div>
 
   <div class="accent-bar"></div>
 
   <div class="rnd-input-section">
-    <textarea class="rnd-textarea" id="namesInput" placeholder="Введи имена — каждое с новой строки:&#10;Алексей&#10;Марина&#10;Дмитрий&#10;Кирилл"></textarea>
+    <textarea class="rnd-textarea" id="namesInput" placeholder="Введи имена — каждое с новой строки"></textarea>
     <div class="rnd-btn-group">
       <button class="rnd-btn" onclick="loadNames()">ЗАГРУЗИТЬ</button>
       <button class="rnd-btn secondary" onclick="clearAll()">СБРОС</button>
@@ -267,7 +231,7 @@
   </div>
 
   <div class="rnd-names-wrap" id="namesWrap" style="display:none">
-    <div class="rnd-names-label">Участники · <span id="nameCount">0</span></div>
+    <div class="rnd-names-label">УЧАСТНИКИ &middot; <span id="nameCount">0</span></div>
     <div class="rnd-names-list" id="namesList"></div>
   </div>
 
@@ -278,24 +242,24 @@
     </div>
 
     <div class="spin-btn-wrap" id="spinBtnWrap" style="display:none">
-      <button class="spin-main-btn" id="spinBtn" onclick="spin()">▶ КРУТИТЬ</button>
+      <button class="spin-main-btn" id="spinBtn" onclick="spin()">&#9654; КРУТИТЬ</button>
     </div>
 
     <div class="winner-display" id="winnerDisplay">
-      <div class="winner-label">победитель</div>
+      <div class="winner-label">ПОБЕДИТЕЛЬ</div>
       <div class="winner-name" id="winnerName"></div>
       <div class="winner-decoration">
         <div class="line"></div>
-        <div class="star">✦</div>
+        <div class="star">&#10022;</div>
         <div class="line"></div>
       </div>
     </div>
 
-    <div class="empty-msg" id="emptyMsg">↑ Добавь имена участников</div>
+    <div class="empty-msg" id="emptyMsg">&#8593; Добавь имена участников</div>
   </div>
 
   <div class="rnd-counter" id="counterWrap" style="display:none">
-    Победителей выбрано: <span id="winCount">0</span> / <span id="totalCount">0</span>
+    ПОБЕДИТЕЛЕЙ ВЫБРАНО: <span id="winCount">0</span> / <span id="totalCount">0</span>
   </div>
 
   <div class="torn-bottom">
@@ -310,6 +274,7 @@ let names = [];
 let winCount = 0;
 let spinning = false;
 let animTimer = null;
+let pastWinners = new Set();
 
 function loadNames() {
   const raw = document.getElementById('namesInput').value;
@@ -317,12 +282,12 @@ function loadNames() {
   if (parsed.length < 2) {
     const ta = document.getElementById('namesInput');
     ta.style.borderLeftColor = '#ff4444';
-    ta.placeholder = 'Нужно минимум 2 имени!';
     setTimeout(() => { ta.style.borderLeftColor = '#e01a1a'; }, 1500);
     return;
   }
   names = parsed;
   winCount = 0;
+  pastWinners = new Set();
   document.getElementById('winnerDisplay').style.display = 'none';
   document.getElementById('emptyMsg').style.display = 'none';
   renderTags();
@@ -333,17 +298,24 @@ function loadNames() {
   document.getElementById('counterWrap').style.display = 'block';
   document.getElementById('totalCount').textContent = names.length;
   document.getElementById('winCount').textContent = 0;
-  const btn = document.getElementById('spinBtn');
-  btn.disabled = false;
+  document.getElementById('spinBtn').disabled = false;
 }
 
-function renderTags(highlight, winner) {
+function renderTags(highlight, currentWinner) {
   const list = document.getElementById('namesList');
   list.innerHTML = '';
   document.getElementById('nameCount').textContent = names.length;
   names.forEach(n => {
     const tag = document.createElement('div');
-    tag.className = 'rnd-name-tag' + (n === winner ? ' winner-tag' : (n === highlight ? ' highlight' : ''));
+    if (n === currentWinner) {
+      tag.className = 'rnd-name-tag winner-tag';
+    } else if (pastWinners.has(n)) {
+      tag.className = 'rnd-name-tag past-winner';
+    } else if (n === highlight) {
+      tag.className = 'rnd-name-tag highlight';
+    } else {
+      tag.className = 'rnd-name-tag';
+    }
     tag.textContent = n;
     list.appendChild(tag);
   });
@@ -353,34 +325,34 @@ function spin() {
   if (spinning || names.length === 0) return;
   spinning = true;
   document.getElementById('winnerDisplay').style.display = 'none';
-  const btn = document.getElementById('spinBtn');
-  btn.disabled = true;
+  document.getElementById('spinBtn').disabled = true;
 
   const el = document.getElementById('slotText');
-  const duration = 2400;
+  const duration = 4200;
   const start = Date.now();
 
   function frame() {
     const elapsed = Date.now() - start;
     const progress = Math.min(elapsed / duration, 1);
     const eased = 1 - Math.pow(1 - progress, 3);
-    const speed = eased < 0.65 ? 40 : eased < 0.88 ? 110 : 220;
+    const speed = eased < 0.55 ? 38 : eased < 0.80 ? 80 : eased < 0.93 ? 160 : 280;
     const current = names[Math.floor(Math.random() * names.length)];
     el.textContent = current;
-    renderTags(current);
+    renderTags(current, null);
 
     if (progress < 1) {
       animTimer = setTimeout(frame, speed);
     } else {
       const winner = names[Math.floor(Math.random() * names.length)];
       el.textContent = winner;
+      pastWinners.add(winner);
       renderTags(null, winner);
       document.getElementById('winnerName').textContent = winner;
       document.getElementById('winnerDisplay').style.display = 'block';
       winCount++;
       document.getElementById('winCount').textContent = winCount;
       spinning = false;
-      btn.disabled = false;
+      document.getElementById('spinBtn').disabled = false;
     }
   }
   frame();
@@ -389,11 +361,11 @@ function spin() {
 function clearAll() {
   names = [];
   winCount = 0;
+  pastWinners = new Set();
   if (animTimer) clearTimeout(animTimer);
   spinning = false;
-  const ta = document.getElementById('namesInput');
-  ta.value = '';
-  ta.style.borderLeftColor = '#e01a1a';
+  document.getElementById('namesInput').value = '';
+  document.getElementById('namesInput').style.borderLeftColor = '#e01a1a';
   document.getElementById('namesWrap').style.display = 'none';
   document.getElementById('slotMachine').style.display = 'none';
   document.getElementById('spinBtnWrap').style.display = 'none';
